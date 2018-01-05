@@ -1,3 +1,8 @@
+#### Getting Started
+* [Installation](#)
+* [Creating a Theme](#)
+* [Advanced Template Hierarchy](#)
+
 #### Components
 
 * [Autoload](#)
