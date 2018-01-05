@@ -1,4 +1,5 @@
 #### Getting Started
+* [Home](https://github.com/justcoded/wordpress-theme-framework/wiki/)
 * [Installation](#)
 * [Creating a Theme](#)
 * [Advanced Template Hierarchy](#)
