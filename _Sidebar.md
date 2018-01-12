@@ -1,20 +1,20 @@
 #### Getting Started
 * [Home](https://github.com/justcoded/wordpress-theme-framework/wiki/)
-* [Installation](https://github.com/justcoded/wordpress-theme-framework/wiki/Installation)
-* [Creating a Theme](https://github.com/justcoded/wordpress-theme-framework/wiki/Creating-a-Theme)
-* [Advanced Template Hierarchy](https://github.com/justcoded/wordpress-theme-framework/wiki/Advanced-Template-Hierarchy)
+* [Installation](Installation)
+* [Creating a Theme](Creating-a-Theme)
+* [Advanced Template Hierarchy](Component-Template-Hierarchy)
 
 #### Components
 
 * [Autoload](#)
-* [Theme](#)
-* [Post_Type](#)
-* [Taxonomy](#)
+* [Theme](Component-Theme)
+* [Post_Type](Component-Post_Type)
+* [Taxonomy](Component-Taxonomy)
 * [Model](#)
 * [Postmeta, Termmeta](#)
 * [Theme Settings](#)
-* [View](#)
-* [Template_Hierarchy](#)
+* [View](Component-View)
+* [Template_Hierarchy](Component-Template-Hierarchy)
 
 #### Supports
 
