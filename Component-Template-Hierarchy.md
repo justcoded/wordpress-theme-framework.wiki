@@ -225,3 +225,77 @@ class Template_Hierarchy {
 	
 	// ...
 ```
+
+## Extend Template Hierarchy
+
+If you want add new rules or patch some existing rules to load another views structure you need
+
+### Step 1: Create your Template Hierarchy class inside a theme
+
+**{theme}/app/Template_Hierarchy.php**
+```php
+<?php
+namespace BarCompany\Theme;
+
+use JustCoded\WP\Framework\Web\View;
+
+class Template_Hierarchy extends \JustCoded\WP\Framework\Web\Template_Hierarchy {
+	protected function __contruct() {
+		parent::__construct();
+		
+		// add your hooks here
+	}
+	
+	// or rewrite methods you want to update
+}
+```
+
+### Step 2: Set your own Template Hierarchy to be loaded
+
+Template Hierarchy is loaded by base Theme class. If you want to replace Template Hierarchy you need to
+rewrite specific method inside your Theme class:
+
+**{theme}/app/Theme.php**
+```php
+<?php
+namespace BarCompany\Theme;
+
+
+class Theme extends \JustCoded\WP\Framework\Theme {
+	// ...
+	
+	/**
+	 * Init new Template Hierarchy based on "views" folder and load Views engine.
+	 */
+	public function init_views_templates() {
+		// set our own template hierarchy to load
+		\BarCompany\Theme\Template_Hierarchy::instance();
+		// still keep view system loader
+		\JustCoded\WP\Framework\Web\View::instance();
+	}
+}
+```
+
+## Turn off custom Template Hierarchy and Views system
+
+To turn off template hierarchy and view system you just need to replace Theme class method like this:
+
+**{theme}/app/Theme.php**
+```php
+<?php
+namespace BarCompany\Theme;
+
+
+class Theme extends \JustCoded\WP\Framework\Theme {
+	// ...
+	
+	/**
+	 * Init new Template Hierarchy based on "views" folder and load Views engine.
+	 */
+	public function init_views_templates() {
+		// keep method blank!!!
+	}
+}
+```
+
+After that you will be able to use standard templates system.
