@@ -6,21 +6,21 @@
 
 #### Components
 
-* [Autoload](#)
+* [Autoload](#) [-]
 * [Theme](Component-Theme)
-* [Post_Type](Component-Post_Type)
+* [Post_Type](Component-Post_Type) [-]
 * [Taxonomy](Component-Taxonomy)
-* [Model](#)
-* [Postmeta, Termmeta](#)
-* [Theme Settings](#)
+* [Model](#) [-]
+* [Postmeta, Termmeta](#) [-]
+* [Theme Settings](#) [-]
 * [View](Component-View)
 * [Template_Hierarchy](Component-Template-Hierarchy)
 
 #### Supports
 
-* [Contact Form 7](#)
-* [Load More](#)
-* [Autoptimize](#)
-* [Just Responsive Images](#)
-* [Just TinyMCE Custom Styles](#)
-* [Just Custom Fields](#)
+* [Contact Form 7](#) [-]
+* [Load More](#) [-]
+* [Autoptimize](#) [-]
+* [Just Responsive Images](#) [-]
+* [Just TinyMCE Custom Styles](#) [-]
+* [Just Custom Fields](#) [-]
