@@ -1,3 +1,7 @@
+View component is defined with **`Web/View.php`** class.
+
+# Understanding Views
+
 After reading through this guide, you will:
 
 * Understand the Layouts and recognize how it extends and complements the WordPress template hierarchy.
@@ -57,7 +61,7 @@ fun in rhetoric) but it's easy enough to avoid.
 ## Create layout and stay DRY
 
 The goal of a layout is to remove any repeated markup from individual templates and put it 
-into a single file. This file, `views/layouts/main.php` becomes the single, unambiguous, authoritative representation 
+into a single file. This file, `{theme}/views/layouts/main.php` becomes the single, unambiguous, authoritative representation 
 of knowledge (i.e. the main format code). By doing this we can put the focus entirely on the page 
 specific markup and loop, simplifying our templates to look like this:
 
@@ -70,7 +74,7 @@ specific markup and loop, simplifying our templates to look like this:
 ```
 
 It's neat. It's tidy. You never need to make calls to `get_header()`, `get_footer()` or `get_sidebar()` 
-again. You can also refactor the main format of your site by editing `layouts/main.php`. 
+again. You can also refactor the main format of your site by editing `{theme}/views/layouts/main.php`. 
 But best of all, it takes less than 50 lines of code to do so.
 
 This pattern is used in all modern PHP Frameworks: Laravel, Yii 2 and Symfony 
@@ -81,14 +85,14 @@ First realization of similar feature for WordPress was described in 2011 and was
 
 Let's take a closer look into layouts.
 
-## Step 1: WordPress figures out which template to use
+### Step 1: WordPress figures out which template to use
 
 This is done using the standard WordPress Template Hierarchy, which, as mentioned before, 
 selects the most relevant template as our starting point. Once this template has been chosen, 
 but before it's loaded, WordPress runs the `template_include($template)` filter.
 
 We use this filter to run our wrap function that saves the real `$template` path and always return
-root `index.php` file as a template. This file will be an entry point of our templates system.
+root `{theme}/index.php` file as a template. This file will be an entry point of our templates system.
 
 ```php
 <?php
@@ -158,14 +162,12 @@ class View {
 }
 ```
 
-_* **View** component is a part of Theme Framework, which is required by Boilerplate theme_
-
-This code makes WordPress template loader to load our theme root `index.php` file. 
-Furthermore, after including `index.php` we have a global variable `$template` inside, which is actually
+This code makes WordPress template loader to load our theme root `{theme}/index.php` file. 
+Furthermore, after including `{theme}/index.php` we have a global variable `$template` inside, which is actually
 our View instance. So we can find out the real template and run a method to include templates and 
 process template inheritance.
 
-**index.php**
+**{theme}/index.php**
 ```php
 <?php
 /**
@@ -180,11 +182,11 @@ $template->run();
 
 ```
 
-## Step 2: Specify layout template to use
+### Step 2: Specify layout template to use
 
 Inside each specific template you should specify the layout to extend at the beginning of the file:
 
-**views/page/page.php**
+**{theme}/views/page/page.php**
 ```php
 <?php
 /* @var \JustCoded\WP\Framework\Web\View $this */
@@ -194,13 +196,10 @@ $this->extends( 'layouts/main' );
 // Our page specific markup and loop goes here 
 ```
 
-We include all templates inside a View class instance, that's why we have `$this` variable, which is
-pointing to a View class instance.
+We include all templates inside a View class instance, that's why `$this` variable is available 
+inside view files and is pointing to a View class instance.
 
-Extends method simply memorize the template to inherit and starts the output buffer.
-
-After template is generated - output buffer is cleaned and passed to extended layout as `$content` variable. <br>
-_(for detailed explanation see Theme Framework [documentation](https://github.com/justcoded/wordpress-theme-framework/wiki/Component-View))_
+`extends()` method simply memorize the layout to inherit from and starts the output buffer.
 
 **View component**
 ```php
@@ -244,4 +243,165 @@ class View {
 	// ...
 ```
 
-The main advantage of layouts instead of Theme Wrapper - you can inherit as many templates as you like.
+### Step 3: The layout files serve the content
+
+After processing the main template View component will get the output buffer as `$content` variable
+and include the layout template (actually it will include any template, which was specified inside
+ `$this->extend()` directive). 
+
+Layout file will looks like this:
+
+**{theme}/views/layouts/main.php**
+```php
+<!DOCTYPE html>
+<html <?php language_attributes(); ?>>
+<head>
+	<!-- Your head part -->
+</head>
+<body <?php body_class(); ?>>
+<div id="page">
+
+	<?php $this->include( 'partials/header' ); ?>
+    
+    	<div id="content" class="site-content">
+    
+    		<div id="primary" class="content-area">
+    			<main id="main" class="site-main" role="main">
+    
+    				<?php echo $content; ?>
+    
+    				<?php $this->include( 'partials/sidebar' ); ?>
+    
+    			</main><!-- #main -->
+    		</div><!-- #primary -->
+    
+    	</div><!-- #content -->
+    
+    <?php $this->include( 'partials/footer' ); ?>
+
+
+</div><!-- #page -->
+
+<?php wp_footer(); ?>
+</body>
+</html>
+```
+
+Furthermore, you're not limited to use only one extends() directive. You can inherit several templates
+inside each other. This is the main advantage of Layouts over Theme Wrapper.
+
+Layout files are loaded after main content is generated. Template inheritance loading process is activated 
+inside `View::run()` method, which is called inside `{theme}/index.php` file:
+
+**View.php**
+```php
+<?php
+class View {
+	// ...
+	
+	public function run() {
+		// add alias.
+		$template = $this->template;
+
+		include $this->template;
+
+		$this->wrap();
+	}
+	
+}
+```
+
+`wrap()` method checks for existed output buffers and registered templates through `extends()` method and then
+includes them:
+
+**View.php**
+```php
+<?php
+class View {
+	// ...
+	
+	public function wrap() {
+		if ( empty( $this->extends ) ) {
+			return false;
+		}
+
+		while( ob_get_contents() && $template = array_pop( $this->extends ) ) {
+			$content = ob_get_contents();
+
+			// clean view file buffer.
+			ob_clean();
+
+			// reset query to protect header from unclosed query in the content.
+			wp_reset_postdata();
+
+			// render under the existing context.
+			include $template;
+		}
+	}
+}
+```
+
+### Step 4: Include partials
+
+Even when we use layouts as base wrapper html, it can be pretty big. Or different layouts can share 
+similar parts. To stay **DRY** we create small templates, which can be included in other templates and 
+call them **partials**. Generic partials are placed in `{theme}/views/partials/` folder.
+
+To include another template you can use View component method `include()`:
+
+```php
+<?php $this->include( 'folder/template-name', $params ); ?>
+```
+
+This method replace WordPress core `get_template_part()` function. It support child themes as well, 
+so if you created a child theme you can re-write specific view files inside child theme as usual
+WordPress templates.
+
+**`$params`** variable allows you to pass some already defined variables in partial template (for example `$model`). 
+
+## Share variables between views
+
+If you need to share some data from main template to layout you can use `$this->params` class property inside views. 
+Let's check an example:
+
+**{theme}/views/page/page.php**
+```php
+<?php
+$this->extends('layouts/main');
+$this->params['subheading'] = get_post_meta('subheading');
+```
+
+**{theme}/views/post/category.php**
+```php
+<?php
+$this->extends('layouts/main');
+$this->params['subheading'] = get_term_meta('subheading', get_queried_object_id());
+```
+
+**{theme}/views/layouts/main.php** (or any other view)
+```php
+<!-- ... -->
+<h3><?php echo esc_html($this->params['subheading']); ?></h3>
+<!-- ... -->
+```
+
+
+## Layouts load process
+
+During daily usage of layouts we found several issues, which can happen with some 3d-party plugins.
+Some plugins try to use javascript directly inside `the_content()` and they think the script is already
+registered by `wp_head()`. With layouts `wp_head()` is called **AFTER** the content part is generated!
+
+**Standard request cycle**
+
+    HTTP Request → WP index.php → wp-config → WP core → Theme functions.php   
+        → WP Hooks (setup_theme, init …) → WP Query 
+        → {template} → get_header → CONTENT → get_footer
+    
+**Layout-based request cycle**
+
+    HTTP Request → WP index.php → wp-config → WP core 
+        → Theme functions.php → /app/Theme.php → Theme component objects  
+        → WP Hooks (setup_theme, init …) → WP Query 
+        → {view} → {Model} → CONTENT
+        → {layout file} → get_header / get_footer
