@@ -9,7 +9,7 @@
 * [Autoload](#) [-]
 * [Theme](Component-Theme)
 * [Post_Type](Component-Post_Type) [-]
-* [Taxonomy](Component-Taxonomy)
+* [Taxonomy](Component-Taxonomy) [-]
 * [Model](#) [-]
 * [Postmeta, Termmeta](#) [-]
 * [Theme Settings](#) [-]
