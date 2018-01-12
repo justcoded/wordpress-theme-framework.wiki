@@ -63,3 +63,7 @@ Built in wrapper for Titan Framework to rapidly build Admin option pages
 
 ## Theme Build Example
 You can find theme build example here: https://github.com/justcoded/wordpress-theme-boilerplate.
+
+**************************
+**Next:** 
+[Installation](Installation)
