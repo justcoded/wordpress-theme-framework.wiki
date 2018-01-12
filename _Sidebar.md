@@ -12,7 +12,7 @@
 * [Taxonomy](Component-Taxonomy) [-]
 * [Model](#) [-]
 * [Postmeta, Termmeta](#) [-]
-* [Theme Settings](#) [-]
+* [Theme Settings](Component-Theme_Settings)
 * [View](Component-View)
 * [Template_Hierarchy](Component-Template-Hierarchy)
 
