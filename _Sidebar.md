@@ -1,8 +1,8 @@
 #### Getting Started
-* [Home](https://github.com/justcoded/wordpress-theme-framework/wiki/)
+* [Introduction](https://github.com/justcoded/wordpress-theme-framework/wiki/)
+* [Getting Started](Getting-Started)
 * [Installation](Installation)
 * [Creating a Theme](Creating-a-Theme)
-* [Advanced Template Hierarchy](Component-Template-Hierarchy)
 
 #### Components
 

@@ -66,4 +66,4 @@ You can find theme build example here: https://github.com/justcoded/wordpress-th
 
 **************************
 **Next:** 
-[Installation](Installation)
+* [Getting Started](Getting-Started)

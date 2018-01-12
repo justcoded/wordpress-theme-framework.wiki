@@ -1,59 +1,3 @@
-## Object-oriented code
-
-The theme will be build using Object-Oriented code. So if you are new to this style of coding we want to
-explain that it has a lot of advantages over old procedural code style. A lot of WordPress developers
-are already using these principles to build their themes and plugins. All modern PHP frameworks is build 
-over object-oriented code. All high-level programming languages are also written with classes (.Net, Java, etc.)
-
-If you are new to OOP in WordPress we recommend to read some articles about it first:
-- [WPMUDEV](https://premium.wpmudev.org/blog/advanced-wordpress-development-introduction-to-oop/)
-- [Envato Tuts+](https://code.tutsplus.com/series/object-oriented-programming-in-wordpress--cms-699)
-- [WP Engine](https://wpengine.com/resources/ultimate-guide-object-oriented-php-wordpress-developer/)
-
-**Object-oriented architecture** (based on [SOLID](https://en.wikipedia.org/wiki/SOLID_(object-oriented_design))):
-
-- One PHP source file per class definition
-- One class should represent one feature or component (however can include other classes if needed)
-- Group class files in folder by logic meaning (Post type, Model, Taxonomy, etc.)
-- Use namespaces to keep class names clean
-- We follow WordPress Coding Standards for class naming, however we follow PSR-2 standard in file naming
-(because it's easier to read/navigate component names as file names) 
-
-**Classes structure principles**
-
-- If your class registers any hooks - it should implement Singleton design pattern _(to be able to remove hook if necessary)_
-- All hooks should be registered in class construct method and take public method of current object as a callback parameter
-- Hooks registration is activated by creating a class instance somewhere in the code
-
-Hooks registration object-oriented example:
-
-```php
-<?php
-namespace MyVendor\MyPackage\Admin;
-
-use JustCoded\WP\Framework\Objects\Singleton;
-
-class Hello_World_Page {
-	use Singleton;
-
-	protected function __construct() {
-		add_action( 'admin_menu', array($this,'admin_menu') );
-	}
-
-	public function admin_menu() {
-		add_options_page( 'My Options', 'My Options', 'manage_options', 'my-feature', array($this, 'render_page') );
-	}
-	
-	public function render_page() {
-		echo 'Hello World!';
-	}
-}
-
-// create an instance and run hooks registration.
-Hello_World_Page::instance();
-
-```
-
 ## Creating a theme from a Boilerplate
 
 You can find theme build example here: https://github.com/justcoded/wordpress-theme-boilerplate. This theme
@@ -64,39 +8,23 @@ this framework.
 As a part of [WordPress Starter](https://github.com/justcoded/wordpress-starter) we have custom composer commands, which 
 generates a theme with a custom name, namespace and textdomain.
 
-## Creating a theme from scratch
+## Conecting framework to existing theme
 
-### Step 1: Creating standard WordPress files
+We will not explain how to create a theme from scratch, because it's too time consuming. You can take some 
+minimal starter theme like [underscore](https://underscores.me/) or use a copy of standard Twenty Seventeen theme.
 
-Minimal requirement for a  theme is 3 files:
+Inside this article we will explain how to connect framework to a theme and what aspects you will need to 
+update to make it works. 
 
-* style.css
-* index.php
-* functions.php
+### Step 1: Prepare a usual theme
 
-Also our code won't work without Theme Framework plugin, so we need to be sure it's loaded. Copy 
+Imaging we generated a theme `foo` with underscore theme generator. Actually we will refactor 80% of the code...
+Make a copy of `functions.php` (like `functions-old.php` ) file and clean it up completely! 
+
+### Step 2: Check requirements and setup Autoloader
+
+Our theme won't work without Theme Framework plugin, so we need to be sure it's loaded. Copy 
 `requirements.php` file from plugin folder to your theme.
-
-Let's create them
-
-**style.css**
-```css
-/*
-Theme Name: Foo Theme
-Author: BarCompany
-Description: My very own theme.
-Version: 1.0
-License: GNU General Public License v2 or later
-License URI: http://www.gnu.org/licenses/gpl-2.0.html
-Text Domain: mytheme
-*/
-```
-
-**index.php**
-```php
-<?php
-    echo 'Our new theme.';
-``` 
 
 **functions.php**
 ```php
@@ -108,20 +36,10 @@ if ( ! Just_Theme_Framework_Checker::single()->check_requirements() ) {
 }
 ```
 
-also we can copy some templates from `twentyseventeen` or `underscore` theme.
+Let's assume that we will place all our custom code and components inside the `{theme}/app` folder. To not
+include each new file we create - we will register PSR-4 Autoloder for our namespace (let's call it `BarCompany\Theme`):
 
-### Step 2: Register Autoload
-
-PHP has a feature to autoload files if you try to access non-registered class name. We will use it inside 
-our theme. It's called [spl autoload](http://php.net/manual/en/language.oop5.autoload.php).
-
-Of course we won't write a lot of code, because it's already exists inside the framework. We just need to
-register our namespace and directory source. 
-
-Let's agree that we will add our own classes inside the `/app/` folder inside our theme and call namespace
-as `BarCompany\Theme` (accourding to PSR-2 standard: {Vendor}\{Package}).
-
-Inside **functions.php**:
+**functions.php**:
 ```php
 <?php
 require_once get_template_directory() . '/requirements.php';
@@ -136,7 +54,7 @@ new \JustCoded\WP\Framework\Autoload( 'BarCompany\Theme', get_template_directory
 Now we don't need to write `include()` statements for any classes we will create inside `/app/` folder.
 
 
-### Step 3: Theme setup hooks
+### Step 3: Theme setup / configuration
 
 As we mentioned we use object-oriented code. And a framework is a collection of base classes to use inside
 a theme. The very first one is a `Theme` class.
@@ -176,8 +94,9 @@ class Theme extends \JustCoded\WP\Framework\Theme { // have to extends from base
 }
 ```
 
-Now we need to create an instance of our Theme class to load it:
-Inside **functions.php**:
+Now we need to create an instance of our Theme class to load it.
+
+**functions.php**:
 ```php
 <?php
 require_once get_template_directory() . '/requirements.php';
@@ -190,21 +109,20 @@ new \JustCoded\WP\Framework\Autoload( 'BarCompany\Theme', get_template_directory
 $theme    = \BarCompany\Theme\Theme::instance();
 ```
 
-That's it! Our theme should work and Theme base class registered a lot of hooks optimizing and configuring
-your WordPress. Now you can overwrite some properties or methods to re-configure it:
+This class implements `after_theme_setup` hook and many other. You can check [Theme Component](Component-Theme) 
+documentation and try to move different theme settings from `functions-old.php` underscore file. 
+
+For example - register sidebar:
 
 **app/Theme.php**
-
 ```php
 <?php
 namespace BarCompany\Theme;
 
-class Theme extends \JustCoded\WP\Framework\Theme { // have to extends from base class.
-	public $post_formats = array(
-		'image',
-		'video',
-	);    
-    
+class Theme extends \JustCoded\WP\Framework\Theme {
+	
+	// ...
+	
 	/**
 	 * Register theme sidebars
 	 *
@@ -221,25 +139,71 @@ class Theme extends \JustCoded\WP\Framework\Theme { // have to extends from base
 			'after_title'   => '</h2>',
 		) );
 	}
-	
-	// ...
 }
 ```
 
-Read full documentation for [Theme component](Component-Theme) to know what you can configure.
+### Step 4: Convert templates into Views
 
-### Step 4: Register Post Types and Taxonomies
+First of all read the documentation about views:
+
+* [Template Heirarchy](Component-Template-Hierarchy)
+* [View component and Layouts](Component-View)
+
+After reading the documentation you can try to reformat your templates.
+
+- Create `views` folder structure
+```
+├── views/                  # → Templates
+│   ├── layouts/            # → Template wrapper templates
+│   ├── partials/           # → Small template parts same for several sections. (Header, footer, etc.)
+│   │
+│   ├── page/               # → Page templates (like front-page, page-*, etc.)
+│   ├── post/               # → Post templates (like index, archive, single, etc.)
+│   └── search/             # → Search templates
+```
+- Move all root templates inside `page`, `post`, `search` folders (even `index.php`)
+- Create theme root `index.php` with Views run() method
+
+**{theme}/index.php**
+```php
+<?php
+/**
+ * Main template in WordPress theme.
+ * Used to load views engine
+ *
+ * @see /views/ folder instead
+ * @var $template \JustCoded\WP\Framework\Web\View
+ */
+
+$template->run();
+```
+
+- Create `views/layouts/main.php` as concatenation of `header.php` content, `<?php echo $content; ?>`, `footer.php` file content.
+- Update all templates inside `page`, `post`, `search` - remove duplicated code, add `$this->extends()` statement.
+- Move templates from `/template-parts` to `/views/partials` and replace all `get_template_parts()` with `$this->include()`.
+
+### Step 4: Resolve errors
+
+Of course noone can do all these steps without any error. My friend, I think you will spend 2-4 hours going
+back and forward through templates to correct all errors and find what else should be fixed to make it works.
+
+And finally you will have a working theme example you can start adding features :smiley:
+ 
+### Step 5: Register Post Types and Taxonomies
 
 If you need custom Post Types or Taxonomies, you can defined them by creating a simple classes. 
 
 * [Creating Post Types](Component-Post_Type)
 * [Creating Taxonomies](Component-Taxonomy)
 
-### Step 5: Create templates
+### Step 6: Checking required 3d-party plugins support
 
-Of course you can use standard templates to build the whole site, but by default we enable Views system.
+Check the documentation for available components for supporting of 3d-party plugins and configure them,
+if you need some of them:
 
-View system consists of 2 components:
-
-* [Advanced Template Heirarchy](Component-Template-Hierarchy)
-* [Layouts, template inheritance](Component-View)
+* [Contact Form 7](#)
+* [Load More](#)
+* [Autoptimize](#)
+* [Just Responsive Images](#)
+* [Just TinyMCE Custom Styles](#)
+* [Just Custom Fields](#)
