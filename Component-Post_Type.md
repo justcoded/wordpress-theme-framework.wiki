@@ -1,5 +1,5 @@
 **Post_Type** base class is used to make registration of post types more easy and more intuitive. 
-It a lot of constants defined to help IDE to suggest you available options and not to guess/google them.
+It has a lot of constants defined to help IDE to suggest you available options and not to guess/google them.
 
 Post_Type base class is defined in **`Objects\Post_Type.php`** class.
 
@@ -9,17 +9,17 @@ You can say, that there are a lot of plugins, which has admin interface to regis
 -Yes, it's true. But let's check a bit deeper what we get with an additional plugin.
 
 Each plugin with admin interface usually include a lot of code during the page load. To register a new 
-post type it needs to check options from the database, parse them (unserialize) and only then call 
-registration function. Furthremore, good plugins has a lot of hooks inside, which added to make this plugin
+post type it needs to check options from the database, parse them (unserialize) and only then it calls a 
+registration function. Furthermore, good plugins has a lot of hooks inside, which added to make this plugin
 more flexible. And all this staff adds some time in your page load time. 
-Good, optimized WordPress site has more than 10 3d-party plugins. WordPress is not the fastest
+Good, optimized WordPress site has more than 10 3rd-party plugins. WordPress is not the fastest
 CMS in the world and you want to slow it down with one more plugin, because you're too lazy to write 
 20-30 lines of code?
 
 Even if you use a plugin - all of them just repeat standard WordPress options and do not optimize anything
 in WordPress post types registration process.
 
-I think registering post types inside the code for your theme is the only correct way of the development of
+We think registering post types inside the code for your theme is the only correct way of the development of
 a high-quality theme. That's why we prepared a base class to register a post type very fast and optimize
 some non-trivial options of WordPress `register_post_type()` function.
 
@@ -96,7 +96,7 @@ A lot of mistakes in registering of the post types is usually made around such a
 * `rewrite.with_front`
 
 Argument names are not very intuitive and understandable, without reading the documentation. We decide
-to make arguments much more intuitive. So we added such properties, which are converted to the values 
+to make arguments much more intuitive. So we added logical properties, which are converted to the values 
 for options above:
 
 * **`$has_single`**  - means you have a singular template for your post type.
@@ -170,7 +170,7 @@ if ( ! empty( $this->capabilities ) ) {
 | --- | :---: | :---: | ----------- |
 | **static $ID** | string | - | Post_Type ID |
 | **static $SLUG** | string | - | Post_Type rewrite prefix, called slug |
-| **$label_singulars** | string | - | Single Post Type label. |
+| **$label_singular** | string | - | Single Post Type label. |
 | **$label_multiple** | string | - | Multiple Post Type label. |
 | **$has_single** | bool | false | Has single page or not. |
 | **$is_searchable** | bool | false | Should appear in search results or not. |
@@ -180,7 +180,7 @@ if ( ! empty( $this->capabilities ) ) {
 | **$has_admin_menu** | bool | true | Show in admin menu. |
 | **$admin_menu_pos** | int | 25 | Admin menu vertical position priority. |
 | **$admin_menu_icon** | string | null | Admin menu icon. |
-| **$supports** | array | * | Available image sizes in Media upload dialog to insert correctly resized image. Add standard sizes by default. |
+| **$supports** | array | * | Array of supported standard features of CPT. <br>*Adds title, editor, featured image and revisions by default. |
 | **$taxonomies** | array | null | Taxonomy IDs to add to this CPT, should be used only for standard Category and Tags.. |
 | **$has_archive** | bool | false | Enable global archive page for CPT. We don't use it in Boilerplate. |
 | **$labels** | array | [] | Labels array to override auto-generated labels if needed. |
