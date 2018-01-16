@@ -1,4 +1,4 @@
-View component is defined with **`Theme.php`** class.
+Theme component is defined with **`Theme.php`** class.
 
 This component defines main theme setup methods and configurations. You can modify existing properties/methods
 or add new in your theme child class to re-configure your theme.
