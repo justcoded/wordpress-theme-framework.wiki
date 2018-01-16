@@ -6,7 +6,7 @@
 
 #### Components
 
-* [Autoload](#) [-]
+* [Autoload](Component-Autoloader)
 * [Theme](Component-Theme)
 * [Post_Type](Component-Post_Type)
 * [Taxonomy](Component-Taxonomy) [-]
