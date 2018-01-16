@@ -2,7 +2,7 @@ This component is used to easily register autoloader ([PSR-4: Autoloader](http:/
 based on namespaces. Please check [Getting Starter](Getting-Started) section for more details what are 
 autoloader and namespaces.
 
-This class can register matching between some directory on disk and namespace prefix.
+This class can set a matching between some directory on disk and php class namespace prefix.
 
 To register autoloader for some namespace you should create new instance of Autoload class:
 
