@@ -10,7 +10,7 @@
 * [Theme](Component-Theme)
 * [Post_Type](Component-Post_Type)
 * [Taxonomy](Component-Taxonomy) [-]
-* [Model](#) [-]
+* [Model](Component-Model)
 * [Postmeta, Termmeta](#) [-]
 * [Theme Settings](Component-Theme_Settings)
 * [View](Component-View)
