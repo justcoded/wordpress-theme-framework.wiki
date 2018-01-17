@@ -35,7 +35,6 @@ Inside `init()` method you should define Post_Type correct settings (with class 
 <?php
 namespace Boilerplate\Theme\Post_Type;
 
-use Boilerplate\Theme\Taxonomy\Department;
 use JustCoded\WP\Framework\Objects\Post_Type;
 
 class Employee extends Post_Type {
@@ -71,7 +70,7 @@ class Employee extends Post_Type {
 		$this->admin_menu_icon = 'dashicons-format-gallery';
 
 		$this->taxonomies = array(
-			Department::$ID,
+			'category',
 		);
 
         // IT'S IMPORTANT TO CALL THIS METHOD, BECAUSE IT CALLS register_post_type() inside!
@@ -83,6 +82,25 @@ class Employee extends Post_Type {
 Most of the class properties duplicates configuration data you can pass to WordPress `register_post_type()` 
 function. However there are few properties which makes easier to set correct values for some non-trivial
 options.
+
+### Activate registration
+
+By default when you created a new class - it's not included anywhere inside the code and post type won't be
+added.
+
+To do this - you need to create a new instance of your new class. This class implements Singleton design 
+pattern, so creating an instance is available only through static `instance()` method.
+
+If you use Theme class to register your theme features, then the code will be like this:
+
+```php
+	/**
+	 * Register post types
+	 */
+	public function register_post_types() {
+		Employee::instance();
+	}
+```
 
 ### New properties
 
