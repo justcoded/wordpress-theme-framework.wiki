@@ -11,7 +11,7 @@
 * [Post_Type](Component-Post_Type)
 * [Taxonomy](Component-Taxonomy)
 * [Model](Component-Model)
-* [Postmeta, Termmeta](#) [-]
+* [Postmeta, Termmeta](Component-Meta)
 * [Theme Settings](Component-Theme_Settings)
 * [View](Component-View)
 * [Template_Hierarchy](Component-Template-Hierarchy)
