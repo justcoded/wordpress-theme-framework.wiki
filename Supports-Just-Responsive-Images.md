@@ -1,4 +1,4 @@
-[Just Responsove Images](https://wordpress.org/plugins/just-responsive-images/)([github](https://github.com/justcoded/just-responsive-images))
+[Just Responsove Images](https://wordpress.org/plugins/just-responsive-images/) ([github docs](https://github.com/justcoded/just-responsive-images))
  is a plugin to make your images on your site true responsive with retina support.
 
 This simple extension registers configuration hook to load plugin settings from
