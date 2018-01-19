@@ -18,7 +18,8 @@
 
 #### Functions
 
-* [Pagination](#) [-] 
+* [Pagination](Functions-Pagination) 
+* [Path-Helpers](Functions-Path-Helpers)
 
 #### Supports
 
