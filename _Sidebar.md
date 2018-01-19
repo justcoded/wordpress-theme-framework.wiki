@@ -25,6 +25,6 @@
 * [Contact Form 7](Supports-CF7)
 * [Load More](#) [-]
 * [Autoptimize](#) [-]
-* [Just Responsive Images](#) [-]
-* [Just TinyMCE Custom Styles](#) [-]
-* [Just Custom Fields](#) [-]
+* [Just Responsive Images](Supports-Just-Responsive-Images)
+* [Just TinyMCE Custom Styles](Supports-Just-TinyMCE-Styles)
+* [Just Custom Fields](Supports-JCF)
