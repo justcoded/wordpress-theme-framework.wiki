@@ -9,13 +9,13 @@ Another case that you need to create temporary variables to check if meta value 
 
 We suggest a better way to work with custom fields (post- or term- meta). We have ready-to-use classes to 
 get data from custom fields created by [Just Custom Fields](https://wordpress.org/plugins/just-custom-fields/)
-or [Advanced Custom Fields](https://wordpress.org/plugins/advanced-custom-fields/). We have classes to work
-with `Postmeta` and `Termmeta`.
+or [Advanced Custom Fields](https://wordpress.org/plugins/advanced-custom-fields/) plugins. We have both 
+classes to work with `Postmeta` and `Termmeta`.
 
 ## Postmeta and Termmeta objects
 
 `Postmeta` and `Termmeta` classes has code to get meta values from JCF/ACF plugins in easy way with internal
-caching inside. In the instructions we will share the code for both objects in parallel, because usage is 
+caching. In the instructions we will share the code for both objects in parallel, because usage is 
 similar.
 
 For a start you need to create an instance of required meta object:

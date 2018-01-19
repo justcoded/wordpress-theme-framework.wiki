@@ -16,9 +16,13 @@
 * [View](Component-View)
 * [Template_Hierarchy](Component-Template-Hierarchy)
 
+#### Functions
+
+* [Pagination](#) [-] 
+
 #### Supports
 
-* [Contact Form 7](#) [-]
+* [Contact Form 7](Supports-CF7)
 * [Load More](#) [-]
 * [Autoptimize](#) [-]
 * [Just Responsive Images](#) [-]
