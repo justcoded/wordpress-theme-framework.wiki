@@ -172,5 +172,5 @@ public function faker() {
 }
 ```
 
-### Step 3: Run generation fake content:
+### Step 3: Run generate fake content:
 From the FakerPress plugin menu, click the 'Posts' and configure settings. Select Post Type where you add `faker` method and press button 'Generate'.
