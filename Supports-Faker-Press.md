@@ -70,10 +70,10 @@ After that all newly created posts will have metadata for all your custom fields
 | Method | Description |
 | -------- |  ----------- |
 | **text($max_chars = 200)** | Text generatorwith max allowed charecters limit |
-| **html_text(<br>$content_size,<br>$html_tags)** | HTML content generator for wysiwyg editor. |
+| **html_text(<br>** $content_size,<br>$html_tags **)** | HTML content generator for wysiwyg editor. |
 | **words($qty)** | Return several random words |
-| **image_attachment($w, $h, $type)** | Download image from placehold.it and insert it as attachment. |
-| **number($min, $max)** | Number generator in a range. |
+| **image_attachment(** <br>$w, $h, $type **)** | Download image from placehold.it and insert it as attachment. |
+| **number(** <br>$min, $max **)** | Number generator in a range. |
 | **percent()** | Percent number generator. |
 | **date($format)** | Date generator. |
 | **person()** | First and Last name generator. |
