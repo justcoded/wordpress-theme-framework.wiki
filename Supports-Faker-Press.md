@@ -80,6 +80,9 @@ After that all newly created posts will have metadata for all your custom fields
 | **email()** | Email generator. |
 | **company()** | Company name generator. |
 | **job_title()** | Job title generator. |
+| **repeater(** <br>$qty, $callable **)** | Generate repeatable groups of data (see example below). |
+| **flexible_content()** | ACF Flexible Content data wrapper generator (see example below). |
+| **flexible_layout()** | ACF Flexible Content Layout data generator. Should be used inside `flexible_content()` method. |
 | **faker->{native_method}** | You can run native faker methods from public [Faker](https://github.com/fzaninotto/Faker) library. |
 
 ## Example
@@ -134,8 +137,8 @@ class Employee extends Post_Type {
 
 			// Collection example.
 			'gallery'            => $fkr->repeater(
-				[ 1, 5 ],
-				function () use ( $fkr ) {
+				[ 1, 5 ], // generate from 1 to 5 items.
+				function () use ( $fkr ) { // item pattern.
 					return [
 						'image' => $fkr->image_attachment( 480, 240 ),
 					];
