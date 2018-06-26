@@ -26,7 +26,7 @@
 * [Contact Form 7](Supports-CF7)
 * [Load More](Supports-Load-More)
 * [Autoptimize](#) [-]
+* [Faker Press](Supports-Faker-Press)
 * [Just Responsive Images](Supports-Just-Responsive-Images)
 * [Just TinyMCE Custom Styles](Supports-Just-TinyMCE-Styles)
 * [Just Custom Fields](Supports-JCF)
-* [Faker Press](Supports-Faker-Press)
