@@ -29,4 +29,4 @@
 * [Just Responsive Images](Supports-Just-Responsive-Images)
 * [Just TinyMCE Custom Styles](Supports-Just-TinyMCE-Styles)
 * [Just Custom Fields](Supports-JCF)
-* [DB Faker](Supports-DB-Faker)
+* [Faker Press](Supports-Faker-Press)
