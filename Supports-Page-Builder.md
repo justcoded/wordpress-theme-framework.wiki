@@ -7,11 +7,11 @@ Usually such pages called "Landing Pages".
 
 We recommend to use [SiteOrigin Page Builder](https://siteorigin.com/page-builder/) in case you need easy 
 management of your Landing Pages. This plugin has an interface for layout builder (rows/columns) and use 
-usual WordPress widgets as a content blocks. So you can use standard blocks or create your own.
+usual WordPress widgets as a content blocks. So you can use standard widgets or create your own.
 
 Current Theme Framework has a small extension to make it easier to develop landing pages with a SO Page Builder.
 
-## What we offer
+## About Page Builder
 
 ### Problems with a Page Builder plugins
 
@@ -24,7 +24,7 @@ Let's take a look what options user has when he creates a row:
 ![Row Attributes](assets/pagebuilder-standard1.png)
 ![Row Layout](assets/pagebuilder-standard2.png)
 
-Each element has about 20 different options to configure! The more options end-user see, the more things he can break!
+Each row has about 20 different options to configure! The more options end-user see, the more things he can break!
 
 This means that "flexibility" becomes a negative factor for non-technical users.
 
@@ -33,7 +33,7 @@ This means that "flexibility" becomes a negative factor for non-technical users.
 First of all we want to say "Thank you!" to a SiteOrigin developers. They inserted so many hooks inside their 
 code, so you can customize almost anything, without modifications inside the original plugin code.
 
-And we did it! We used that hooks to simplify interface to a few options. Same screen as above looks like this
+And we did it! We used these hooks to simplify interface to a few options. Same screen as above looks like this
 with our addon:
 ![Row Patched](assets/pagebuilder-extended1.png)
 
@@ -51,9 +51,9 @@ This is extremely useful and our clients are very happy to use such modification
 #### Cleaner HTML & CSS
 
 By default Page Builder generates a unique HTML structure and CSS styles for all elements based on the options
-selected inside. This makes HTML code overloaded with lot of useless div classes and pretty big inline CSS code.
+selected inside. This makes HTML code overloaded with lot of useless div classes and pretty big inline CSS parts.
 
-Custom theme creation is always consists of converting client designs into a custom html/stylesheet code. 
+Custom theme creation is always consists of converting client designs into a custom html/css code. 
 We use responsive techniques, media queries to display page on all resolutions and devices. We create all 
 necessary styles before we start working with WordPress backend, and we don't need any CSS or Margins to be 
 entered in an admin panel. Otherwise, end-user can easily break a good looking page and designer will be 
