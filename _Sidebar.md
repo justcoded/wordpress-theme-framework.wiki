@@ -27,6 +27,7 @@
 * [Load More](Supports-Load-More)
 * [Autoptimize](#) [-]
 * [Faker Press](Supports-Faker-Press)
+* [Page Builder](Supports-Page-Builder)
 * [Just Responsive Images](Supports-Just-Responsive-Images)
 * [Just TinyMCE Custom Styles](Supports-Just-TinyMCE-Styles)
 * [Just Custom Fields](Supports-JCF)
