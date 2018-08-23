@@ -7,7 +7,8 @@ This feature helps to keep your fields configuration under version control and s
 To enable this feature open Just Custom Fields Settings page, and update Settings storage option to store data in a current theme.
 
 By default JCF saves JSON file inside `{stylesheet dir}/jcf/config.json`.  
-To better organize different config files we created a small extension, which moves this config file to a theme `config` folder. New file location is `{stylesheet dir}/config/just-custom-fields.json`.
+To better organize different config files we created a small extension, which moves this config file to a theme `config` folder.  
+New file location is `{stylesheet dir}/config/just-custom-fields.json`.
 
 To enable this feature you need to create an instance of a support class inside your Theme::support_plugins() method:
 
