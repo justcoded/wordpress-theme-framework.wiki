@@ -1,7 +1,3 @@
-```diff
-- This section is still under construction
-```
-
 **Page Builder plugins** are often used to allow user to build a page from pre-defined blocks in a free way. 
 Usually such pages called "Landing Pages".
 
@@ -164,7 +160,7 @@ Class initialisation example:
 	}
 ```
 
-By default this plugin already have 2 layouts, which can be used a a default:
+By default this plugin already have 2 layouts, which can be used as a default:
 
 * **Rwd_Row_Layout**. Registers grid classes like bootstrap. We believe that content editor should
 not know the direct percent of column width. So we convert percentage into a 12-columns grid system 
@@ -291,5 +287,5 @@ class Full_Width_Layout extends \JustCoded\WP\Framework\Page_Builder\v25\Layouts
     public $background_image_size = 'rwd';
 ```  
 
-Styles generation is used inside `Row_Layout::row_inner()` base class method. If you want to overwrite this
+Styles generation is happen inside `Row_Layout::row_inner()` base class method. If you want to overwrite this
 logic you can overwrite `generate_inline_styles()` method in your layout.
