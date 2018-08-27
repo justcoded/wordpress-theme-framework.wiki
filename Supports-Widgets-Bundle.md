@@ -1,7 +1,3 @@
-```diff
-- This section is still under construction
-```
-
 [SiteOrigin Widgets Bundle](https://siteorigin.com/widgets-bundle/) is a plugin with highly customizable 
 widgets of any kinds. Usually they are used with a [Page Builder](https://siteorigin.com/page-builder/) plugin.
 If you didn't read about how we support a Page Builder plugin - we recommend to read 
@@ -9,18 +5,18 @@ If you didn't read about how we support a Page Builder plugin - we recommend to 
 
 Of course you can try to use new widgets from this plugin to build your unique pages, however again we deal
 with a problem, that they have too many options and strict HTML, which you can't modify. Usually custom 
-site designs are not based on some widgets. They are just creative idea.
+site designs are not based on some widgets. They are just creative idea of a designer.
 
-What is really cool inside this plugin - it contains a form builder for widgets. So you can use it yo create
+What is really cool inside this plugin - it contains a form builder for widgets. So you can use it to create
 you own widget with a specific options focused on your design. So how we use them:
 
 * Enable plugin
 * Disable all widgets except Editor inside Plugins -> SiteOrigin Widgets page
-* Write our own widgets
+* Write own widgets using form builder
 
-You can create widgets by using the [official SiteOrigin documentation](https://siteorigin.com/docs/widgets-bundle/getting-started/creating-a-widget/).
+You can create widgets with help of the [official SiteOrigin documentation](https://siteorigin.com/docs/widgets-bundle/getting-started/creating-a-widget/).
 
-However we bring few more things in this process too.
+However, we bring few more things in this process too.
 
 ### Widget base class
 
@@ -205,3 +201,59 @@ class Hero_Slider_Widget extends Page_Builder_Widget {
     }
 ``` 
 
+### New field types
+
+Also we created few more new field types to allow you to select posts or terms.
+Default Widgets Bundle page builder has `autocomplete` field, which allows you to do the same. However, 
+when you select something you see only ID, which is not user friendly at all.
+
+We created new fields, which use Select2 multiple dropdown to provide a good looking interface to select 
+posts or terms.
+
+#### Posts selector
+
+To create a posts selector field you need to specify `select-posts` as a type. Also you can specify specific
+post types you want to appear in your search results:
+
+```php
+	/**
+	 * Form fields configuration
+	 *
+	 * @return array
+	 */
+	public function get_widget_form() {
+		return array(
+			'featured_services' => array(
+				'type'       => 'select-posts',
+				'label'      => __( 'Featured Services', 'textdomain' ),
+				'post_types' => 'service,case_study',
+			),
+		);
+	}
+``` 
+
+By default it search across all post types.
+
+#### Terms selector
+
+To create a terms selector field you need to specify `select-terms` as a type. Also you can specify specific
+taxonomies you want to appear in your search results:
+
+```php
+	/**
+	 * Form fields configuration
+	 *
+	 * @return array
+	 */
+	public function get_widget_form() {
+		return array(
+			'featured_categories' => array(
+				'type'       => 'select-terms',
+				'label'      => __( 'Featured Categories', 'textdomain' ),
+				'post_types' => 'category',
+			),
+		);
+	}
+``` 
+
+By default it search across all taxonomies.
