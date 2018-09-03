@@ -25,7 +25,7 @@
 
 * [Contact Form 7](Supports-CF7)
 * [Load More](Supports-Load-More)
-* [Autoptimize](#) [-]
+* [Autoptimize](Supports-Autoptimize)
 * [Faker Press](Supports-Faker-Press)
 * [Page Builder](Supports-Page-Builder)
 * [Widgets Bundle](Supports-Widgets-Bundle)
