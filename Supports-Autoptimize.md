@@ -8,6 +8,8 @@ So it's pretty cool, however you can face a problem, that after minification you
 At this point developers usually set a bad rate to a plugin and leave. Let's take a closer look 
 to make it works!
 
+## Configure Autoptimize plugin
+
 ### Making your scripts work
 
 Autoptimize has many hooks inside to configure or patch almost everything it does.
@@ -121,3 +123,37 @@ class Theme extends \JustCoded\WP\Framework\Theme {
 	}	
 }
 ```
+
+## Typical problems
+
+If you want to make your HTML super clean - you will need to enable combining inline stylesheets and
+inline scripts as well. Some scripts are similar for all pages, and some are unique (for example 
+styles from some page builder plugin).
+
+You should to avoid including unique stylesheets inside combined script. If you do so you will have
+several problems:
+
+* Combined css/scripts folder size grow (on big site with big load it can be really huge at the end)
+* You will have unique asset on each page, which will be loaded without cache - so the site will work
+much slower.
+
+### How to check?
+
+To find out do you problems with combined scrips re-gen on each page you need to:
+ 
+1. Clean up Autoptimize cache from admin panel
+2. Open your homepage and some inner page
+3. Open autoptimize cache folder (by default `wp-content/autoptimize/cache/css` or `wp-content/autoptimize/cache/js`)
+4. Remember number of files inside this folder
+5. Navigate through your site and check this folder each time you opened a new page. If number of cache
+files continue growing - you definitely have a problem with combining unique inline assets.
+6. Compare combined cache asset file name between 2 pages, when you noticed a change in a number of 
+cache files. If they are different - then you have a problem with combining unique inline assets.
+
+### How to fix
+
+Search pages source code for differences to find out a unique scripts.
+
+Sometimes such strings can be added by security scripts like [Wordfence](https://www.wordfence.com/). 
+Security plugins adds unique assets and scripts only on real domains, so you what's see any problems on
+your local environments!
