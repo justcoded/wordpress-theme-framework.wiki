@@ -202,3 +202,63 @@ class Theme_Fields extends ACF_Register {
 
 ## User Interface improvements
 
+If you used ACF for building Landing Pages (with field groups or Flexible Content) then you dealed
+with a problem that you get a super long-scroll edit form, which is too hard to navigate.
+
+And finally if you declare your fields within a code - you don't need admin UI, which is enabled by
+default.
+
+Another issue - that each field is placed on one row and in case you have a lot of options - it takes 
+too much space.
+
+To resolve all these issues we also created several helpers.
+
+### Fields grid
+
+We created a simple grid, which you can use to place fields in a same row. And comparing with standard
+ACF width property - it's fully responsive and you can manage your page from a mobile for example.
+
+To set field width you need to use method `setWidth()` for any field inside your builder configuration.
+You can use values `25%`, `50%`, `75%`, `33%`, `66%`. To create a 2, 3 and 4 columns grids.
+
+Usage example:
+
+```php
+<?php
+class Module_Colors extends ACF_Definition {
+	/**
+	 * Init fields configuration method
+	 */
+	public function init() {
+		$this->has(
+			$this->build()
+				->addGroup('Colors')
+					->addColorPicker( 'text_color' )
+						->setWidth('33%')
+					->addColorPicker( 'background_color' )
+						->setWidth('33%')
+					->addColorPicker( 'hover_color' )
+						->setWidth('33%')
+		);
+	}
+``` 
+
+### Custom styles
+
+To make our grid system works we prepared some pack of styles for admin panel. You need to create an
+instance of `ACF_Support` class.
+
+### Collapsed sections
+
+Also ACF_Support class adds a behavior to collapse your field groups by default. So you can see all
+of them on a page when you edit. This will help you to find required section faster.
+
+Add this one to your Theme init() method:
+
+```php
+    if ( ACF_Support::check_requirements() ) {
+        ACF_Support::instance();
+    }
+```
+
+_Note: Don't forget to define full class name in "use" section under namespace declaration._
