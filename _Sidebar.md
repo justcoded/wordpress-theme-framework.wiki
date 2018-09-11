@@ -27,6 +27,7 @@
 * [Load More](Supports-Load-More)
 * [Autoptimize](Supports-Autoptimize)
 * [Faker Press](Supports-Faker-Press)
+* [Advanced Custom Fields](Supports-ACF)
 * [Page Builder](Supports-Page-Builder)
 * [Widgets Bundle](Supports-Widgets-Bundle)
 * [Just Responsive Images](Supports-Just-Responsive-Images)
