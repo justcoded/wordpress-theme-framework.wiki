@@ -147,6 +147,19 @@ class Page_Fields extends ACF_Register {
 }
 ```
 
+One more extra feature of a Register class is a method to quickly disable a standard content editor,
+which is a popular operation, when you use ACF and Flexible Content field. To do this you need to call
+a special method `$this->remove_content_editor()` with a post type name as a parameter, like this:
+
+```php
+	public function init() {
+		$this->remove_content_editor( Employee::$ID ); 
+		
+		$this->has(
+		    // ...
+
+```
+
 ### Theme Options page example
 
 If you want to define an Options page - you can use `add_options_page()` method to define it 
